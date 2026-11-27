@@ -1,0 +1,80 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{.Title}}</title>
+<style>
+{{.CSS}}
+
+{{if .UserProtection}}
+/* ================================
+   TEXT PROTECTION
+================================ */
+
+.no-copy,
+.no-copy * {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+}
+{{end}}
+</style>
+</head>
+<body{{if .UserProtection}} class="no-copy"{{end}}>
+<main class="markdown-body">{{.Content}}</main>
+
+{{if .UserProtection}}
+<script>
+(function () {
+    "use strict";
+
+    // Disable the right-click context menu.
+    document.addEventListener("contextmenu", function (event) {
+        event.preventDefault();
+    });
+
+    // Disable copying.
+    document.addEventListener("copy", function (event) {
+        event.preventDefault();
+    });
+
+    // Disable cutting.
+    document.addEventListener("cut", function (event) {
+        event.preventDefault();
+    });
+
+    // Disable text selection.
+    document.addEventListener("selectstart", function (event) {
+        event.preventDefault();
+    });
+
+    // Disable dragging text and page content.
+    document.addEventListener("dragstart", function (event) {
+        event.preventDefault();
+    });
+
+    // Block common keyboard shortcuts for copying and selecting.
+    document.addEventListener("keydown", function (event) {
+        if (event.ctrlKey || event.metaKey) {
+            const key = event.key.toLowerCase();
+
+            if (
+                key === "c" ||
+                key === "x" ||
+                key === "a"
+            ) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+        }
+    }, true);
+})();
+</script>
+{{end}}
+
+</body>
+</html>

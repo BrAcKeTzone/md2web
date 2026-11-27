@@ -29,12 +29,10 @@ A lightweight, offline Markdown-to-HTML command-line converter written in Go.
 Clone the repository:
 
 ```bash
-git clone https://github.com/USERNAME/md2web.git
+git clone https://github.com/BrAcKeTzone/md2web.git
 ```
 
 Or download and extract the project manually.
-
-> Replace `USERNAME` with your GitHub username or organization.
 
 ### 2. Navigate to the project directory
 
